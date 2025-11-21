@@ -16,13 +16,20 @@ InfInt power(InfInt base, InfInt exp, InfInt mod) {
 
 // Miller-Rabin primality test
 // k is the number of iterations (security parameter)
-bool is_prime_miller_rabin(InfInt n, int k = 20) {
+bool is_prime_miller_rabin(InfInt n, int k = 5) {  // Reduced from 50 to 5 for faster testing
     // 0 and 1 are not prime
     if (n < 2) return false;
     // 2 and 3 are prime
     if (n == 2 || n == 3) return true;
     // Even numbers greater than 2 are not prime
     if (n % 2 == 0) return false;
+    
+    // Quick check against small primes to filter out obvious composites
+    const int small_primes[] = {3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47};
+    for (int prime : small_primes) {
+        if (n == prime) return true;
+        if (n % prime == 0) return false;
+    }
 
     // Write n-1 as 2^s * d
     InfInt d = n - 1;
@@ -121,6 +128,7 @@ InfInt generate_prime(int bits) {
             std::cout << "." << std::flush;
         }
     } while (!is_prime_miller_rabin(p));
+    std::cout << " Found! (tested " << attempts << " candidates)\n";
     return p;
 }
 

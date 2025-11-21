@@ -34,7 +34,7 @@ The application provides a command-line interface for key generation, encryption
 To generate a new key pair (e.g., 2048 bits) and save them to files:
 
 ```bash
-./rsa-crt -g <public_key_file> <private_key_file>
+./rsa-crt -g <public_key_file> <private_key_file> [bits]
 ```
 * `<public_key_file>`: File to save the public key (n and e).
 * `<private_key_file>`: File to save the private key (n, d, p, q, dP, dQ, qInv).
